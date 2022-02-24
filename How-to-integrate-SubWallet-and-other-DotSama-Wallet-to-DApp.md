@@ -22,7 +22,6 @@ You can open `injectedWeb3` object in chrome devtools
   - `accounts`: Allow get accounts data with 2 methods `get` `subscribe`.
   - `signer`: Allow to sign data with 2 methods: `signPayload`, `signRaw`.
   - `metadata`: Allow to get additional metadata list with method `get` and add/update with method `provide`.
-  - `provider`: Allow to list with method `listProviders` and use provider with method `startProvider` and another methods `clone`, `connect`, `disconnect`, `on`, `send`, `subscribe`, `unsubscribe`
     
 ## Use with typescript
 If DApp is writen with typescript you need to add package `@polkadot/extension-inject` to your package.json to get extensions interfaces
