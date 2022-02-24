@@ -3,10 +3,10 @@ SubWallet, Polkadot{.js} and Talisman extension allow DApp connect with them by 
 - SubWallet (public with properties `subwallet-js`)
 - Polkadot{.js} (public with properties `polkadot-js`)
 - Talisman (public with properties `talisman`)
-overview image
+![SubConnect](https://github.com/Koniverse/SubConnect/wiki/images/SubConnect.png)
 
 You can open `injectedWeb3` object in chrome devtools
-injectWeb3 image
+![InjectWeb3DevTools](https://github.com/Koniverse/SubConnect/wiki/images/InjectWeb3DevTools.png)
 
 ## How to integrate wallet with DApp
 - Check the activation of extension: 
@@ -25,4 +25,4 @@ injectWeb3 image
   - `provider`: Allow to list with method `listProviders` and use provider with method `startProvider` and another methods `clone`, `connect`, `disconnect`, `on`, `send`, `subscribe`, `unsubscribe`
     
 ## Use with typescript
-
+If DApp is writen with typescript you need to add package `@polkadot/extension-inject` to your package.json to get extensions interfaces
