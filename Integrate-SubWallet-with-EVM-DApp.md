@@ -22,7 +22,7 @@ if (!wallet || !wallet.isSubWallet) {
 
 If `wallet` is `undefined` mean SubWallet is not installed or activated
 
-*Note: SubWalllet also publish EVM provider to `window.ethereum` if there are not any wallet use this variable when web page finish to load. We wait until page is loaded because we don’t wan’t to conflict with EVM wallets like MetaMask.*
+*Note: SubWalllet also publish EVM provider to `window.ethereum` if there are not any wallet use this variable when the web page finish loading. We wait until the page is loaded because we don’t want to conflict with EVM wallets like MetaMask.*
 
 **2. Enable DApp - Wallet connection**
 
@@ -30,26 +30,26 @@ If `wallet` is `undefined` mean SubWallet is not installed or activated
 try {
   const accounts = await wallet.request('eth_requestAccounts')
 } catch (e) {
-    // Response an error with code 4001 when user rejects the request
+    // Response an error with code 4001 when the user rejects the request
   }
 }
 ```
 
 Another way to enable the wallet is just run `await wallet.enabled()`
 
-There are some case after run this code:
+There are some cases after run this code:
 
-- DApp not in authorized list: request will response after user confirm authorized popup
-- DApp had been authorized: request will response instantly
+- DApp not in the authorized list: request will respond after user confirm the authorized popup
+- DApp had been authorized: request will respond instantly
 - DApp is blocked or user cancel authorized popup: request will throw an error with code 4001
-1. **Subscribe events**
+**3. Subscribe events**
 
 Subscribe chain changed
 
 ```jsx
 wallet.on('chainChanged', (chainId) => {
   // ChainId in hex format
-  // Common action in almost EVM Dapp is reload browser
+  // Common action in almost EVM Dapp is reloading the browser
 });
 ```
 
@@ -58,28 +58,28 @@ Subscribe accounts changed
 ```jsx
 wallet.on('accountsChanged', (accounts) => {
   // Accounts is a can get from request('eth_accounts')
-  // Common action in almost EVM Dapp is reload browser
+  // Common action in almost EVM Dapp is reloading the browser
 });
 ```
 
-4**. Fetch basic information and start to use app**
+**4. Fetch basic information and start to use app**
 
-In before section you can enable wallet and get app accounts with `request('eth_requestAccounts')`. After wallet is enabled you also can use `request('eth_acounts')` to get the same thing.
+In before section you can enable wallet and get app accounts with `request('eth_requestAccounts')`. After the wallet is enabled you also can use `request('eth_acounts')` to get the same thing.
 
 ```jsx
 const accounts = await wallet.request('eth_acounts')
 ```
 
-Not like MetaMask always response a list with one account, SubWallet will respond all authorized EVM list if you select All Account**,** substrate account or an account not in authorized list.
+Not like MetaMask always responds list with one account, SubWallet will respond to all authorized EVM list if you select All Account**,** substrate account, or an account not in the authorized list.
 
-Most of EVM DApp will check wallet current chain to ensure that they can information from correct chain. Bellow is 2 ways to get chainId from the wallet
+Most EVM DApp will check wallet's current chain to ensure that they can information from the correct chain. Below is 2 ways to get chainId from the wallet
 
 ```jsx
 const hexChainId = await wallet.request('eth_chainId') // get chainId in hex format
 const decChainId = await wallet.request('net_version') // get chainId in decimal format
 ```
 
-You can request wallet to add or change current network with method like `wallet_addEthereumChain` or `wallet_switchEthereumChain`
+You can request wallet to add or change the current network with methods like `wallet_addEthereumChain` or `wallet_switchEthereumChain`
 ```jsx
 wallet.request('wallet_switchEthereumChain', [
   {
@@ -87,3 +87,12 @@ wallet.request('wallet_switchEthereumChain', [
   }
 ])
 ```
+
+## Access from libraries
+### [web3-react v6](https://github.com/Uniswap/web3-react/tree/v6)
+`web3-react` is a convenient library that can help use can connect many ETH wallets. We have created a `SubWalletConnector` that is publish via npm package `@subwallet/web3-react-subwallet-connector-v6`
+Here is an implementation [example](https://github.com/saltict/web3-react/tree/v6/example) of this connector
+
+### [wagmi](https://wagmi.sh/)
+`wagmi` is another library for connecting to EVM Wallet on react app. We also have create a [connector](https://www.npmjs.com/package/@subwallet/wagmi-connector) for `wagmi` via npm package `@subwallet/wagmi-connector`
+Here is an implementation [example](https://github.com/NamPhamc99/test-wagmi-connect) of this connector
