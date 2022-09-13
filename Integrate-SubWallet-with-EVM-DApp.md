@@ -80,3 +80,10 @@ const decChainId = await wallet.request('net_version') // get chainId in decimal
 ```
 
 You can request wallet to add or change current network with method like `wallet_addEthereumChain` or `wallet_switchEthereumChain`
+```jsx
+wallet.request('wallet_switchEthereumChain', [
+  {
+    chainId: '0x504' // Hex format of 1287
+  }
+])
+```
