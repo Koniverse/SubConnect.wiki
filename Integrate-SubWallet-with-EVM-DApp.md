@@ -88,7 +88,7 @@ wallet.request('wallet_switchEthereumChain', [
 ])
 ```
 
-## Access from libraries
+## Integrate via libraries
 ### [web3-react v6](https://github.com/Uniswap/web3-react/tree/v6)
 `web3-react` is a convenient library that can help use can connect many ETH wallets. We have created a `SubWalletConnector` that is publish via npm package `@subwallet/web3-react-subwallet-connector-v6`
 Here is an implementation [example](https://github.com/saltict/web3-react/tree/v6/example) of this connector
