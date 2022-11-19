@@ -2,11 +2,11 @@
 
 Most extension wallets or mobile wallets (using in-app browser) will publish their wallet's object to websites. The Web DApps can use these objects to interact with specific wallets to authorize, get accounts and another wallet's information and sign the contract or transaction.
 
-This article will guild you many way to integrate SubWallet with EVM DApps
+This article will guide you through the process of integrating SubWallet with EVM DApps
 
 ## From Scratch
 
-This section not only show you how to integrate wallets that support EVM Provider like SubWallet but also know more how a wallet and an EVM DApp work together
+This section does not only show you how to integrate wallets that support EVM Provider like SubWallet but also demonstrates how a wallet and an EVM DApp work together
 
 You need to follow these steps:
 
@@ -20,9 +20,9 @@ if (!wallet || !wallet.isSubWallet) {
 }
 ```
 
-If `wallet` is `undefined` mean SubWallet is not installed or activated
+If `wallet` is `undefined`, it means SubWallet is not installed or activated
 
-*Note: SubWalllet also publish EVM provider to `window.ethereum` if there are not any wallet use this variable when the web page finish loading. We wait until the page is loaded because we don’t want to conflict with EVM wallets like MetaMask.*
+*Note: SubWallet also publishes EVM provider to `window.ethereum` if no wallet is available when the web page finishes loading. We wait until the page is loaded because we don’t want to conflict with EVM wallets like MetaMask.*
 
 **2. Enable DApp - Wallet connection**
 
@@ -37,7 +37,7 @@ try {
 
 Another way to enable the wallet is just run `await wallet.enabled()`
 
-There are some cases after run this code:
+There are some cases after running this code:
 
 - DApp not in the authorized list: request will respond after user confirm the authorized popup
 - DApp had been authorized: request will respond instantly
