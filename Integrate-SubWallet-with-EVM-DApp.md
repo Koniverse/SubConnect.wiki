@@ -42,6 +42,7 @@ There are some cases after running this code:
 - DApp not in the authorized list: request will respond after user confirm the authorized popup
 - DApp had been authorized: request will respond instantly
 - DApp is blocked or user cancel authorized popup: request will throw an error with code 4001
+
 **3. Subscribe events**
 
 Subscribe chain changed
