@@ -65,10 +65,10 @@ wallet.on('accountsChanged', (accounts) => {
 
 **4. Fetch basic information and start to use app**
 
-In before section you can enable wallet and get app accounts with `request('eth_requestAccounts')`. After the wallet is enabled you also can use `request('eth_acounts')` to get the same thing.
+In before section you can enable wallet and get app accounts with `request('eth_requestAccounts')`. After the wallet is enabled you also can use `request('eth_accounts')` to get the same thing.
 
 ```jsx
-const accounts = await wallet.request('eth_acounts')
+const accounts = await wallet.request('eth_accounts')
 ```
 
 Not like MetaMask always responds list with one account, SubWallet will respond to all authorized EVM list if you select All Account**,** substrate account, or an account not in the authorized list.
