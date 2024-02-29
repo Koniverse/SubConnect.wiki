@@ -28,7 +28,7 @@ If `wallet` is `undefined`, it means SubWallet is not installed or activated
 
 ```jsx
 try {
-  const accounts = await wallet.request('eth_requestAccounts')
+  const accounts = await wallet.request({method: 'eth_requestAccounts'})
 } catch (e) {
     // Response an error with code 4001 when the user rejects the request
   }
@@ -68,7 +68,7 @@ wallet.on('accountsChanged', (accounts) => {
 In before section you can enable wallet and get app accounts with `request('eth_requestAccounts')`. After the wallet is enabled you also can use `request('eth_accounts')` to get the same thing.
 
 ```jsx
-const accounts = await wallet.request('eth_accounts')
+const accounts = await wallet.request({method: 'eth_accounts}')
 ```
 
 Not like MetaMask always responds list with one account, SubWallet will respond to all authorized EVM list if you select All Account**,** substrate account, or an account not in the authorized list.
@@ -76,13 +76,13 @@ Not like MetaMask always responds list with one account, SubWallet will respond 
 Most EVM DApp will check wallet's current chain to ensure that they can information from the correct chain. Below is 2 ways to get chainId from the wallet
 
 ```jsx
-const hexChainId = await wallet.request('eth_chainId') // get chainId in hex format
-const decChainId = await wallet.request('net_version') // get chainId in decimal format
+const hexChainId = await wallet.request({method: 'eth_chainId'}) // get chainId in hex format
+const decChainId = await wallet.request({method: 'net_version'}) // get chainId in decimal format
 ```
 
 You can request wallet to add or change the current network with methods like `wallet_addEthereumChain` or `wallet_switchEthereumChain`
 ```jsx
-wallet.request('wallet_switchEthereumChain', [
+wallet.request({method: 'wallet_switc}hEthereumChain', [
   {
     chainId: '0x504' // Hex format of 1287
   }
